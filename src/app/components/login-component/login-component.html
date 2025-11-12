@@ -1,1 +1,9 @@
-<p>login-component works!</p>
+<div>
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+        <label>Usuario</label>
+        <input type="text" class="form-control" name="cajausuario" #cajausuario="ngModel" [(ngModel)]="user.userName">
+        <label>Contraseña</label>
+        <input type="text" class="form-control" name="cajacontra" #cajacontra="ngModel" [(ngModel)]="user.password">
+        <button>Login</button>
+    </form>
+</div>
