@@ -18,11 +18,20 @@ export class ServiceEmpleado{
         return this._http.post(url + request, user, {headers: header});
     }
 
-    getPerfilEmpleado(): Promise<Empleado>{
+    getPerfilEmpleado(): Observable<Empleado>{
         let url = environment.urlApiEmpleadosOAuth;
         let request = "api/Empleados/PerfilEmpleado";
-        const perfilEmpleado = fetch(url + request).then(response=>response.json());
-        return perfilEmpleado;
+        let header = new HttpHeaders();
+        header = header.set("Authorization", "bearer " + sessionStorage.getItem('token'));
+        return this._http.get<Empleado>(url + request, {headers:header});
+    }
+
+    getSubordinados(): Observable<Array<Empleado>>{
+        let url = environment.urlApiEmpleadosOAuth;
+        let request = "api/Empleados/Subordinados";
+        let header = new HttpHeaders();
+        header = header.set("Authorization", "bearer " + sessionStorage.getItem('token'));
+        return this._http.get<Array<Empleado>>(url + request, {headers: header});
     }
 
 }

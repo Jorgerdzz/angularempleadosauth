@@ -1,1 +1,32 @@
-<p>empleados-subordinados-component works!</p>
+<div>
+    <div
+        class="table-responsive"
+    >
+        <table
+            class="table table-primary"
+        >
+            <thead>
+                <tr>
+                    <th scope="col">Id empleado</th>
+                    <th scope="col">Apellido</th>
+                    <th scope="col">Oficio</th>
+                    <th scope="col">Salario</th>
+                    <th scope="col">Director</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(subordinado of subordinados; track subordinado){
+                    <tr class="">
+                        <td scope="row">{{subordinado.idEmpleado}}</td>
+                        <td>{{subordinado.apellido}}</td>
+                        <td>{{subordinado.oficio}}</td>
+                        <td>{{subordinado.salario}}</td>
+                        <td>{{subordinado.director}}</td>
+                    </tr>
+                }
+                
+            </tbody>
+        </table>
+    </div>
+    
+</div>
